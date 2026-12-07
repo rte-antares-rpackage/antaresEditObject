@@ -1,4 +1,4 @@
-# antaresEditObject (development version)
+# antaresEditObject
 
 > Copyright © 2016 RTE Reseau de transport d’electricite
 
