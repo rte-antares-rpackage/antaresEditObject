@@ -1,15 +1,23 @@
 # Changelog
 
-## antaresEditObject (development version)
+## antaresEditObject 1.1.0
 
-> Copyright © 2016 RTE Reseau de transport d’electricite
-
-## antaresEditObject 1.0.2.9000
+CRAN release: 2026-11-25
 
 NEW FEATURES :
 
 - [`runSimulation()`](../reference/runSimulation.md) in API mode, allow
-  the user to choose the launcher for the simulation
+  the user to choose different options like the launcher or the solver
+- [`propertiesLinkOptions()`](../reference/propertiesLinkOptions.md) add
+  the missing properties
+
+INTERNAL CHANGES :
+
+- [`writeInputTS()`](../reference/writeInputTS.md) create a new function
+  `.generate_targets_writeInputTS()` to specify the destination path for
+  the data
+- [`createLink()`](../reference/createLink.md) use the endpoint instead
+  of the command
 
 ## antaresEditObject 1.0.1
 

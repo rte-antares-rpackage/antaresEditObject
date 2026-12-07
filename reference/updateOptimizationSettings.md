@@ -147,11 +147,6 @@ updateOptimizationSettings(
 
 An updated list containing various information about the simulation.
 
-## See also
-
-[Optimization
-parameters](https://antares-simulator.readthedocs.io/en/latest/user-guide/solver/04-parameters/#optimization-parameters)
-
 ## Examples
 
 ``` r

@@ -44,7 +44,7 @@ writeVariantCommands(
 - ...:
 
   Additional arguments passed to
-  [`jsonlite::write_json()`](https://jeroen.r-universe.dev/jsonlite/reference/read_json.html)
+  [`jsonlite::write_json()`](https://rdrr.io/pkg/jsonlite/man/read_json.html)
 
 ## Value
 

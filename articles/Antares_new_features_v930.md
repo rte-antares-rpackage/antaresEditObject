@@ -6,10 +6,6 @@ library(antaresEditObject)
 #> Loading required package: antaresRead
 ```
 
-This article will present the new features in line with **Antares v9.3**
-(cf [Antares
-Simulator](https://antares-simulator.readthedocs.io/en/latest/user-guide/04-migration-guides/#v930))
-
 ## Create new study v9.3
 
 ``` r
