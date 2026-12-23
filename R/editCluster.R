@@ -102,6 +102,9 @@ editClusterRES <- function(area,
   cluster_type <- match.arg(cluster_type)
   
   area <- tolower(area)
+  if (!is.null(cluster_name)) {
+    cluster_name <- as.character(cluster_name)
+  }
   
   # Cluster's parameters
   params_cluster <- hyphenize_names(list(...))
