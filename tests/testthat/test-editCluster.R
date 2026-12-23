@@ -122,3 +122,83 @@ test_that("Edit cluster with pollutants params (new feature v8.6)",{
   # remove temporary study
   unlink(x = opts_test$studyPath, recursive = TRUE)
 })
+
+test_that("editCluster preserves section names when cluster_name is a factor", {
+  opts_test <- suppressWarnings(
+    createStudy(path = tempdir(), study_name = "edit-cluster-factor", antares_version = "8.6.0")
+  )
+  on.exit(unlink(x = opts_test$studyPath, recursive = TRUE), add = TRUE)
+
+  area_test <- "at"
+  opts_test <- createArea(name = area_test, opts = opts_test)
+  cluster_names <- paste0("at_ccgt present ", 1:6)
+  for (cl in cluster_names) {
+    opts_test <- createCluster(
+      area = area_test,
+      cluster_name = cl,
+      group = "gas",
+      unitcount = 5,
+      nominalcapacity = 100,
+      add_prefix = FALSE,
+      opts = opts_test
+    )
+  }
+
+  desc <- antaresRead::readClusterDesc(opts = opts_test)
+  expect_true(is.factor(desc$cluster))
+
+  for (i in seq_len(nrow(desc))) {
+    opts_test <- editCluster(
+      area = desc$area[i],
+      cluster_name = desc$cluster[i],
+      `market-bid-cost` = 42,
+      add_prefix = FALSE,
+      opts = opts_test
+    )
+  }
+
+  ini_path <- file.path(opts_test$inputPath, "thermal", "clusters", area_test, "list.ini")
+  ini_data <- antaresRead::readIniFile(ini_path)
+  expect_identical(names(ini_data), cluster_names)
+  expect_true(all(vapply(ini_data, function(x) identical(x[["market-bid-cost"]], 42), logical(1))))
+})
+
+test_that("editCluster works with mapply and factor cluster names", {
+  opts_test <- suppressWarnings(
+    createStudy(path = tempdir(), study_name = "edit-cluster-mapply", antares_version = "8.6.0")
+  )
+  on.exit(unlink(x = opts_test$studyPath, recursive = TRUE), add = TRUE)
+
+  area_test <- "at"
+  opts_test <- createArea(name = area_test, opts = opts_test)
+  cluster_names <- paste0("at_ccgt present ", 1:6)
+  for (cl in cluster_names) {
+    opts_test <- createCluster(
+      area = area_test,
+      cluster_name = cl,
+      group = "gas",
+      unitcount = 5,
+      nominalcapacity = 100,
+      add_prefix = FALSE,
+      opts = opts_test
+    )
+  }
+
+  desc <- antaresRead::readClusterDesc(opts = opts_test)
+  mapply(
+    FUN = editCluster,
+    area = desc$area,
+    cluster_name = desc$cluster,
+    `market-bid-cost` = seq_len(nrow(desc)),
+    MoreArgs = list(add_prefix = FALSE, opts = opts_test),
+    SIMPLIFY = FALSE
+  )
+
+  ini_path <- file.path(opts_test$inputPath, "thermal", "clusters", area_test, "list.ini")
+  ini_data <- antaresRead::readIniFile(ini_path)
+  expect_identical(names(ini_data), cluster_names)
+  expect_identical(
+    unname(vapply(ini_data, function(x) x[["market-bid-cost"]], numeric(1))),
+    as.numeric(seq_len(length(cluster_names)))
+  )
+})
